@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound — Open Table Card Duels</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Title screen -->
+  <section id="screen-title" class="screen">
+    <div class="title-suits" aria-hidden="true">
+      <span style="--suit:#e2483d">▲</span><span style="--suit:#2e7fd9">●</span><span style="--suit:#2f9e57">◆</span><span style="--suit:#d99a16">★</span>
+    </div>
+    <h1 class="game-title">TIDEBOUND</h1>
+    <p class="tagline">Open-table card duels against the Keeper of the Tide.<br>
+    Both hands face up — every trick is a read, a bait, a counter.</p>
+    <div class="howto">
+      <div><b>Follow suit</b><span>Beat the led suit, or trump it. Highest card takes the trick.</span></div>
+      <div><b>Surge 7s</b><span>Win a trick with a 7 for +2. Three tricks in a row: Streak +3.</span></div>
+      <div><b>First to 21</b><span>Six tricks a round, trump rotates. Last trick +2.</span></div>
+    </div>
+    <button id="btn-start" class="btn-big">▶&nbsp; Start duel</button>
+    <p class="keys-hint">Mouse: click a card · Keys 1–6 pick a card · Enter starts</p>
+  </section>
+
+  <!-- Table screen -->
+  <section id="screen-table" class="screen hidden">
+    <header class="hud">
+      <div class="score-box you">
+        <span class="who">YOU</span>
+        <span id="score-you" class="score">0</span>
+        <span id="tricks-you" class="tricks">—</span>
+      </div>
+      <div class="hud-mid">
+        <span id="round-label">Round 1</span>
+        <span id="trump-banner" class="trump-banner">★ Star is trump</span>
+        <span id="trick-label">Trick 1 of 6</span>
+      </div>
+      <div class="score-box keeper">
+        <span class="who">KEEPER</span>
+        <span id="score-keeper" class="score">0</span>
+        <span id="tricks-keeper" class="tricks">—</span>
+      </div>
+    </header>
+
+    <div class="zone-label">Keeper’s hand — face up, read it</div>
+    <div id="hand-keeper" class="hand keeper-hand"></div>
+
+    <div id="trick" class="trick"></div>
+    <p id="message" class="message">Your lead.</p>
+
+    <div class="zone-label">Your hand — click a glowing card (keys 1–6)</div>
+    <div id="hand-you" class="hand your-hand"></div>
+
+    <footer class="table-foot">
+      <span>First to <b>21</b> · Surge 7 <b>+2</b> · Streak ×3 <b>+3</b> · Last trick <b>+2</b></span>
+      <button id="btn-new-match" class="btn-small">New match</button>
+    </footer>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen hidden">
+    <div id="confetti" aria-hidden="true"></div>
+    <h1 id="end-title">You take the tide!</h1>
+    <p id="end-sub">Victory.</p>
+    <p id="end-score" class="end-score">You 24 · Keeper 15</p>
+    <button id="btn-again" class="btn-big">↻&nbsp; Play again</button>
+    <p class="keys-hint">Press R to rematch</p>
+  </section>
+
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

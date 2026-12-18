@@ -1,0 +1,148 @@
+/* style.css — Tidebound's table: deep-teal felt, ivory cards with bold
+   suit colour + shape, fan layout, slide/flip card motion. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(1100px 600px at 50% -10%, #17617a 0%, transparent 60%),
+    radial-gradient(900px 700px at 50% 115%, #0b3b4a 0%, transparent 55%),
+    linear-gradient(160deg, #0a2e3d, #06202c 70%);
+  color: #f2ede0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#app { max-width: 1180px; margin: 0 auto; padding: 18px 20px 26px; }
+.screen { display: flex; flex-direction: column; align-items: center; }
+.hidden { display: none !important; }
+
+/* ---------- title ---------- */
+.title-suits { display: flex; gap: 26px; margin-top: 46px; font-size: 44px; }
+.title-suits span { color: var(--suit); text-shadow: 0 4px 18px rgba(0,0,0,.5); animation: bob 2.6s ease-in-out infinite; }
+.title-suits span:nth-child(2) { animation-delay: .3s; }
+.title-suits span:nth-child(3) { animation-delay: .6s; }
+.title-suits span:nth-child(4) { animation-delay: .9s; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.game-title {
+  font-size: 84px; letter-spacing: 10px; margin-top: 10px; font-weight: 900;
+  background: linear-gradient(180deg, #fff6d8, #e9c46a 55%, #b8860b);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.55));
+}
+.tagline { text-align: center; font-size: 19px; line-height: 1.5; color: #cfe3ea; margin-top: 8px; }
+
+.howto { display: flex; gap: 16px; margin: 30px 0 26px; flex-wrap: wrap; justify-content: center; }
+.howto div {
+  width: 280px; padding: 16px 18px; border-radius: 14px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.howto b { font-size: 17px; color: #ffd97a; letter-spacing: .5px; }
+.howto span { font-size: 14.5px; line-height: 1.45; color: #d9e6ec; }
+
+.btn-big {
+  font-size: 22px; font-weight: 800; letter-spacing: 1px; cursor: pointer;
+  padding: 15px 42px; border-radius: 999px; border: none; color: #231a02;
+  background: linear-gradient(180deg, #ffe08a, #e9a90c);
+  box-shadow: 0 8px 24px rgba(233,169,12,.35), inset 0 1px 0 #fff8;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn-big:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 30px rgba(233,169,12,.45), inset 0 1px 0 #fff8; }
+.btn-small {
+  font-size: 13px; font-weight: 700; cursor: pointer; padding: 7px 16px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.08); color: #f2ede0;
+}
+.btn-small:hover { background: rgba(255,255,255,.16); }
+.keys-hint { margin-top: 16px; font-size: 13.5px; color: #9db8c2; letter-spacing: .4px; }
+
+/* ---------- HUD ---------- */
+.hud { width: 100%; display: flex; justify-content: space-between; align-items: stretch; gap: 14px; }
+.score-box {
+  min-width: 168px; padding: 10px 18px; border-radius: 16px; text-align: center;
+  background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.14);
+  display: flex; flex-direction: column; gap: 1px;
+}
+.score-box .who { font-size: 13px; letter-spacing: 3px; font-weight: 800; }
+.score-box.you .who { color: #7ee2a0; }
+.score-box.keeper .who { color: #ff9d8a; }
+.score-box .score { font-size: 42px; font-weight: 900; line-height: 1.05; }
+.score-box .tricks { font-size: 13px; color: #ffd97a; letter-spacing: 3px; min-height: 16px; }
+.hud-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 15px; color: #cfe3ea; }
+.trump-banner {
+  font-size: 19px; font-weight: 900; letter-spacing: 1px; padding: 6px 18px; border-radius: 999px;
+  color: #fff; background: var(--suit, #d99a16); box-shadow: 0 4px 16px rgba(0,0,0,.4);
+}
+
+.zone-label { margin: 14px 0 6px; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #9db8c2; font-weight: 700; }
+
+/* ---------- cards ---------- */
+.hand { display: flex; justify-content: center; min-height: 150px; }
+.card {
+  position: relative; width: 104px; height: 146px; border-radius: 12px; flex: none;
+  background: linear-gradient(165deg, #fffdf4, var(--suit-soft) 78%);
+  border: 2.5px solid var(--suit);
+  box-shadow: 0 8px 18px rgba(0,0,0,.45);
+  color: var(--suit);
+  margin-left: -9px;
+  transform: rotate(calc((var(--i) - (var(--n) - 1) / 2) * 4deg)) translateY(calc(abs(var(--i) - (var(--n) - 1) / 2) * 3px));
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  animation: deal .35s ease backwards;
+  animation-delay: calc(var(--i) * 60ms);
+}
+.card:first-child { margin-left: 0; }
+@keyframes deal { from { opacity: 0; transform: translateY(-26px) rotate(0deg) scale(.9); } }
+.card.small { width: 78px; height: 110px; border-width: 2px; }
+.card .corner { position: absolute; font-size: 19px; font-weight: 900; line-height: .95; display: flex; flex-direction: column; align-items: center; }
+.card.small .corner { font-size: 14px; }
+.card .corner i { font-style: normal; font-size: .8em; }
+.card .corner.tl { top: 5px; left: 7px; }
+.card .corner.br { bottom: 5px; right: 7px; transform: rotate(180deg); }
+.card .pip { position: absolute; inset: 0; display: grid; place-items: center; font-size: 52px; opacity: .16; }
+.card.small .pip { font-size: 38px; }
+.card .rank-big { position: absolute; inset: 0; display: grid; place-items: center; font-size: 46px; font-weight: 900; }
+.card.small .rank-big { font-size: 34px; }
+.card .surge-tag {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  font-size: 10px; font-weight: 900; letter-spacing: 1.5px; color: #fff;
+  background: var(--suit); padding: 2px 8px; border-radius: 999px;
+}
+.card.playable { cursor: pointer; box-shadow: 0 0 0 3px #ffd97a, 0 10px 22px rgba(0,0,0,.5); }
+.card.playable:hover { transform: translateY(-16px) scale(1.06) rotate(0deg); z-index: 5; }
+.card.selected { transform: translateY(-20px) scale(1.07); }
+.card.dim { filter: grayscale(.55) brightness(.72); }
+.card.landed { animation: land .3s ease; margin-left: 0; transform: none; }
+@keyframes land { from { opacity: 0; transform: translateY(22px) scale(1.15) rotate(-4deg); } }
+body.shot .card, body.shot .title-suits span, body.shot #confetti span { animation: none !important; }
+
+/* ---------- trick + message ---------- */
+.trick {
+  min-height: 168px; width: min(560px, 92vw); margin-top: 8px;
+  display: flex; align-items: center; justify-content: center; gap: 42px;
+  border-radius: 22px; border: 1.5px dashed rgba(255,255,255,.22);
+  background: radial-gradient(420px 180px at 50% 50%, rgba(255,255,255,.07), transparent 70%);
+}
+.trick-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.trick-who { font-size: 12px; font-weight: 900; letter-spacing: 3px; color: #ffd97a; }
+.trick-hint { font-size: 17px; color: #9db8c2; letter-spacing: 1px; }
+.message { min-height: 26px; margin-top: 12px; font-size: 17.5px; text-align: center; color: #e8f0f3; max-width: 760px; }
+.message.good { color: #8df0ab; }
+.message.bad { color: #ffb3a3; }
+.message.warn { color: #ffd97a; }
+
+.table-foot { margin-top: 16px; width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #9db8c2; }
+.table-foot b { color: #ffd97a; }
+
+/* ---------- end ---------- */
+#screen-end { position: relative; padding-top: 70px; text-align: center; }
+#end-title { font-size: 56px; font-weight: 900; letter-spacing: 2px; }
+#screen-end.won #end-title { color: #ffd97a; text-shadow: 0 6px 24px rgba(233,169,12,.4); }
+#screen-end.lost #end-title { color: #ff9d8a; }
+#end-sub { margin-top: 10px; font-size: 19px; color: #cfe3ea; }
+.end-score { margin: 22px 0 26px; font-size: 34px; font-weight: 900; letter-spacing: 1px; }
+#confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#confetti span { position: absolute; top: -30px; font-size: 22px; animation: fall 2.6s linear infinite; }
+@keyframes fall { to { transform: translateY(560px) rotate(320deg); opacity: .1; } }
